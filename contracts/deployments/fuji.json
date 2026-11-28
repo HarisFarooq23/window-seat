@@ -1,0 +1,17 @@
+{
+  "network": "fuji",
+  "chainId": 43113,
+  "deployedAt": "2026-11-28T10:12:25.230Z",
+  "startBlock": 61759745,
+  "deployer": "0xf7EaEEa705463e537AD9051109d2208879e95159",
+  "relayer": "0x96b869051D791d49e656e3cf04C7AD64920Cd0c6",
+  "treasury": "0xf7EaEEa705463e537AD9051109d2208879e95159",
+  "collection": "0xF9C402a14953C4aE454749DA353097e5735B540f",
+  "market": "0xe4201CFa64d80f8D8f3DA18505586fc333a78D52",
+  "baseUri": "https://window-seat-three.vercel.app/nft/",
+  "postcards": 50,
+  "items": 130,
+  "royaltyBps": 500,
+  "feeBps": 250,
+  "openClaim": true
+}
