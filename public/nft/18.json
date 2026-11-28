@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Larkana",
   "description": "Rice fields beside the world's oldest planned streets. Gateway to Mohenjo-daro, one of the great cities of the Indus Valley Civilisation, and the heart of a fertile rice-growing land.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/18.png",
+  "image": "https://window-seat-three.vercel.app/nft/18.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

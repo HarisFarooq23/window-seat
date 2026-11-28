@@ -1,7 +1,8 @@
 {
   "name": "Box of Kech Dates",
   "description": "The sweetest dates you will ever taste.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/1093.png",
+  "image": "https://window-seat-three.vercel.app/nft/1093.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

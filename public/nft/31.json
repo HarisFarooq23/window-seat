@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Sadiqabad",
   "description": "An award-winning village mosque and the southern gate of Punjab. The last big town of Punjab before Sindh. Nearby Bhong Mosque, a dazzle of tiles and gold, won the Aga Khan Award for Architecture.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/31.png",
+  "image": "https://window-seat-three.vercel.app/nft/31.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

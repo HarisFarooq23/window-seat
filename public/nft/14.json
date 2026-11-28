@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Jhang",
   "description": "Where the most famous love story of Punjab ends. The home of Heer, of Waris Shah's epic Heer Ranjha. On the banks of the Chenab, its fields still echo with the old verses.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/14.png",
+  "image": "https://window-seat-three.vercel.app/nft/14.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

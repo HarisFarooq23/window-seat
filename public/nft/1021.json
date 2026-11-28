@@ -1,7 +1,8 @@
 {
   "name": "Wooden Floor",
   "description": "Polished by a million footsteps.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/1021.png",
+  "image": "https://window-seat-three.vercel.app/nft/1021.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

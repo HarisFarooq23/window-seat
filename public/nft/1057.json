@@ -1,7 +1,8 @@
 {
   "name": "Book of Heer",
   "description": "Waris Shah's verses, well thumbed.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/1057.png",
+  "image": "https://window-seat-three.vercel.app/nft/1057.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

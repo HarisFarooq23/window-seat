@@ -1,7 +1,8 @@
 {
   "name": "Velvet Curtains",
   "description": "Deep red, like an old first-class carriage.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/1026.png",
+  "image": "https://window-seat-three.vercel.app/nft/1026.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

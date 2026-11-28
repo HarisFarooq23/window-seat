@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Jaranwala",
   "description": "Sugarcane, gur and slow golden evenings. A farming town near Faisalabad, surrounded by sugarcane fields where fresh gur (jaggery) is boiled in open pans in winter.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/50.png",
+  "image": "https://window-seat-three.vercel.app/nft/50.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

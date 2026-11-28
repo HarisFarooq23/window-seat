@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Chiniot",
   "description": "Carved wood and a five-storey dream. Famous for its master woodcarvers, whose furniture fills homes across Pakistan, and for the extraordinary Umar Hayat Mahal.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/27.png",
+  "image": "https://window-seat-three.vercel.app/nft/27.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

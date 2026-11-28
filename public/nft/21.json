@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Rahim Yar Khan",
   "description": "Sugarcane, desert winds, and a lonely ancient tower. A southern Punjab city where sugarcane fields meet the Cholistan sands. The ruined Pattan Minara stands nearby like a lighthouse with no sea.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/21.png",
+  "image": "https://window-seat-three.vercel.app/nft/21.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Wah Cantonment",
   "description": "Wah! The emperor said, and the name stuck. Legend says Emperor Akbar stopped here, saw the springs and said 'Wah!'. The Mughal Wah Gardens still have pools and cypresses.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/24.png",
+  "image": "https://window-seat-three.vercel.app/nft/24.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

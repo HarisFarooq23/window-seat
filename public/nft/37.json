@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Kohat",
   "description": "Guavas, hills, and a tunnel through the mountain. A valley town famous for its guavas, reached through the Kohat Pass and its long tunnel. A heritage branch line once came from Khushalgarh.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/37.png",
+  "image": "https://window-seat-three.vercel.app/nft/37.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

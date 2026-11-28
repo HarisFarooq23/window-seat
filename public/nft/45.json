@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Chakwal",
   "description": "Ravines, salt and ancient temples. A rugged land of the Potohar plateau and Salt Range, home to the Katas Raj temples and fossils millions of years old.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/45.png",
+  "image": "https://window-seat-three.vercel.app/nft/45.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

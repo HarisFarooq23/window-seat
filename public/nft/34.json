@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Muridke",
   "description": "A small station on the great Grand Trunk line. A busy little town on the Grand Trunk Road and the main line between Lahore and Gujranwala. Trains thunder through; a few kindly stop.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/34.png",
+  "image": "https://window-seat-three.vercel.app/nft/34.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

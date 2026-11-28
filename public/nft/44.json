@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Jacobabad",
   "description": "One of the hottest towns on Earth, and the friendliest. A frontier town founded by General John Jacob, where the line turns north-west towards Sibi and the Bolan Pass. Famously, fiercely hot.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/44.png",
+  "image": "https://window-seat-three.vercel.app/nft/44.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

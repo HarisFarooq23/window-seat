@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Okara",
   "description": "Wide fields, warm milk, long afternoons. A farming district of wheat, potatoes and dairy, crossed by the main line on its way between Lahore and Multan.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/20.png",
+  "image": "https://window-seat-three.vercel.app/nft/20.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

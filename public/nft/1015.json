@@ -1,7 +1,8 @@
 {
   "name": "Truck-Art Wallpaper",
   "description": "Peacocks and flowers, Karachi style.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/1015.png",
+  "image": "https://window-seat-three.vercel.app/nft/1015.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

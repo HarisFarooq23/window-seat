@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Sahiwal",
   "description": "Gentle cattle and Bronze Age secrets. Famous for the Sahiwal cattle breed and close to Harappa, the site that gave the Indus Valley Civilisation its other name.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/19.png",
+  "image": "https://window-seat-three.vercel.app/nft/19.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

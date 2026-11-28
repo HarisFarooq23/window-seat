@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Bahawalpur",
   "description": "Palaces of the Nawabs at the edge of the desert. A former princely state of white palaces at the edge of the Cholistan Desert, where Derawar Fort rises out of the sand.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/13.png",
+  "image": "https://window-seat-three.vercel.app/nft/13.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

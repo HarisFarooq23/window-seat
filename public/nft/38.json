@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Muzaffargarh",
   "description": "Between two great rivers. A town in the land between the Chenab and the Indus, near Panjnad, where the five rivers of Punjab come together.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/38.png",
+  "image": "https://window-seat-three.vercel.app/nft/38.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

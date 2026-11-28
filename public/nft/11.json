@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Sargodha",
   "description": "Where winter tastes of kinnow. The citrus capital of Pakistan. Every winter, orchards around the city glow orange with kinnow mandarins bound for markets worldwide.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/11.png",
+  "image": "https://window-seat-three.vercel.app/nft/11.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

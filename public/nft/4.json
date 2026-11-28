@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Rawalpindi",
   "description": "An old junction with older stories. Twin city to Islamabad but older by centuries. Raja Bazaar spills out in every direction and the station has heard a hundred years of whistles.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/4.png",
+  "image": "https://window-seat-three.vercel.app/nft/4.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

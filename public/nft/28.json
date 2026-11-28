@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Jhelum",
   "description": "A river, a fort, and the salt of the earth. On the river where Alexander once fought Porus. Nearby stand the mighty walls of Rohtas Fort and the pink salt of Khewra.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/28.png",
+  "image": "https://window-seat-three.vercel.app/nft/28.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

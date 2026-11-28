@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Bahawalnagar",
   "description": "Green fields beside the dry bed of a lost river. A farming town near the border where canals water the fields, and where the old Hakra riverbed fades into Cholistan near Fort Abbas.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/36.png",
+  "image": "https://window-seat-three.vercel.app/nft/36.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

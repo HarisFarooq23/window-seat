@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Islamabad",
   "description": "A green capital at the foot of the Margallas. A planned capital of wide avenues, jacaranda and pine, tucked against the Margalla Hills. Mornings smell of rain and roasted corn.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/10.png",
+  "image": "https://window-seat-three.vercel.app/nft/10.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

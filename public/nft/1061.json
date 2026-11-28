@@ -1,7 +1,8 @@
 {
   "name": "Clay Matka",
   "description": "Keeps water cool, like Sohni's pot.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/1061.png",
+  "image": "https://window-seat-three.vercel.app/nft/1061.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

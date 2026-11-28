@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Gojra",
   "description": "The nursery of Pakistani hockey. A modest town with an outsized sporting legacy: many of the national hockey team's greatest players learned the game on its fields.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/47.png",
+  "image": "https://window-seat-three.vercel.app/nft/47.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

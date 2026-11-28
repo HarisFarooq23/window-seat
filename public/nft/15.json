@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Sheikhupura",
   "description": "An emperor's tower for a beloved antelope. Founded by Emperor Jahangir, who loved hunting here. His Hiran Minar, built for a pet antelope, still stands in its water tank.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/15.png",
+  "image": "https://window-seat-three.vercel.app/nft/15.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

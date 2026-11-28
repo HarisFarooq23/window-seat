@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Dera Ghazi Khan",
   "description": "Between the Indus and the Sulaiman Mountains. Where Punjab meets the Baloch tribal hills. A road climbs from here to Fort Munro, a cool hill station in the Sulaiman Range.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/23.png",
+  "image": "https://window-seat-three.vercel.app/nft/23.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

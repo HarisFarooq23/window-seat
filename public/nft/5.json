@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Gujranwala",
   "description": "City of wrestlers, and of second helpings. Known for its pehlwans (wrestlers), its appetite and its industry. The night food street here is legendary.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/5.png",
+  "image": "https://window-seat-three.vercel.app/nft/5.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

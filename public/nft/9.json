@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Quetta",
   "description": "A fruit garden ringed by mountains. A high valley city surrounded by bare, beautiful mountains. Famous for its dry fruits, cold winters and the Bolan Pass railway, an engineering marvel.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/9.png",
+  "image": "https://window-seat-three.vercel.app/nft/9.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Lahore",
   "description": "Some cities are visited. Some stay with you. The cultural heart of Punjab: Mughal gardens, poets, kites in spring and food that turns strangers into family. Lahore Junction itself looks like a fort.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/2.png",
+  "image": "https://window-seat-three.vercel.app/nft/2.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

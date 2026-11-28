@@ -2,6 +2,6 @@
   "postcards": 50,
   "items": 130,
   "itemOffset": 1000,
-  "baseUri": "http://localhost:5173/nft/",
-  "generatedAt": "2026-11-28T08:30:10.879Z"
+  "baseUri": "https://window-seat-three.vercel.app/nft/",
+  "generatedAt": "2026-11-28T09:36:09.536Z"
 }

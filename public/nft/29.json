@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Kamoke",
   "description": "One of the largest rice markets in Asia. A grain town on the Grand Trunk Road whose rice market is among the largest in Asia.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/29.png",
+  "image": "https://window-seat-three.vercel.app/nft/29.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

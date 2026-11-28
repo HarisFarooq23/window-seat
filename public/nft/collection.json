@@ -1,5 +1,6 @@
 {
   "name": "Window Seat Collectibles",
   "description": "Postcards, souvenirs and cabin treasures collected on a cozy railway journey across Pakistan in WINDOW SEAT.",
-  "image": "http://localhost:5173/nft/collection.png"
+  "image": "https://window-seat-three.vercel.app/nft/collection.png",
+  "external_link": "https://window-seat-three.vercel.app"
 }

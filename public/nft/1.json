@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Karachi",
   "description": "Where the sea meets the endless movement of the city. Pakistan's largest city and busiest port. Sea breeze, sizzling street food, and a rhythm that never quite sleeps. Every journey on the Window Seat Line begins here.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/1.png",
+  "image": "https://window-seat-three.vercel.app/nft/1.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

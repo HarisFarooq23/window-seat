@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Sukkur",
   "description": "Iron bridges over the mighty Indus. A river city where the Indus narrows between limestone banks, crossed by the iconic Lansdowne Bridge and tamed by the great Sukkur Barrage.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/17.png",
+  "image": "https://window-seat-three.vercel.app/nft/17.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

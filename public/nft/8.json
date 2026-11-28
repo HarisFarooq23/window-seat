@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Peshawar",
   "description": "An ancient city at the gateway of the Khyber. One of the oldest cities in Asia, at the eastern end of the Khyber Pass. Storytellers once gathered in Qissa Khwani Bazaar, and the green tea (qehwa) never stops pouring.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/8.png",
+  "image": "https://window-seat-three.vercel.app/nft/8.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Sialkot",
   "description": "Stitched by hand, kicked around the world. Birthplace of Allama Iqbal and home to craftspeople who hand-stitch footballs, surgical tools and sports gear for the whole world.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/12.png",
+  "image": "https://window-seat-three.vercel.app/nft/12.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",

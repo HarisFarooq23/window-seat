@@ -1,7 +1,8 @@
 {
   "name": "Postcard: Hafizabad",
   "description": "The scent of basmati in the breeze. Heart of the basmati belt. After harvest, the smell of rice drifts across the station from the mills.\n\nA collectible from WINDOW SEAT, a pixel-art railway journey across Pakistan.",
-  "image": "http://localhost:5173/nft/26.png",
+  "image": "https://window-seat-three.vercel.app/nft/26.png",
+  "external_url": "https://window-seat-three.vercel.app",
   "attributes": [
     {
       "trait_type": "Type",
