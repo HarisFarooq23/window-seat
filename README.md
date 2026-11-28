@@ -2,9 +2,9 @@
 
 A cozy 2D pixel-art railway game. Board a train, travel across Pakistan, meet a stranger on every platform, solve their puzzle, collect postcards and souvenirs, and turn your train cabin into a little museum of the journey.
 
-**This build is a 10-city demo.** The map shows the full 50-city network, and these ten are playable:
+**Ten cities are playable on the express line.** The map shows the full 50-city network (express trains pass through the other stations):
 Karachi → Hyderabad → Sukkur → (Quetta via the Bolan Pass) → Multan → Lahore → Rawalpindi → Islamabad → Abbottabad, plus Rawalpindi → Peshawar.
-All 50 cities, characters, puzzles, items and routes are already in the data. Set `DEMO = false` in `src/data/cities.ts` to open the full game.
+All 50 cities, characters, puzzles, items and routes are already in the data. Set `DEMO = false` in `src/data/cities.ts` to make all 50 playable.
 
 ## Run it
 

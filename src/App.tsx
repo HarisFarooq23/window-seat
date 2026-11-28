@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createGame, gameApi } from './game/game';
 import { bus } from './game/bus';
-import { CITY, TOTAL, DEMO } from './data/cities';
+import { CITY, TOTAL } from './data/cities';
 import { useGame, actions, store, formatGameTime, postcardCount, cleared, Reward } from './state/store';
 import { audio } from './audio/audio';
 import { Btn, Icon } from './components/ui';
@@ -12,7 +12,7 @@ import { PostcardCollection } from './components/Postcards';
 import { Inventory, CabinUI, Settings, Dialogue, RewardView } from './components/Panels';
 import { Modal } from './components/ui';
 import { Bazaar } from './components/Bazaar';
-import { HowToPlay, hasSeenHowToPlay } from './components/HowToPlay';
+import { HowToPlay } from './components/HowToPlay';
 import type { Artifact } from './chain/service';
 
 type Screen = 'menu' | 'station' | 'travel' | 'cabin';
@@ -89,8 +89,6 @@ export default function App() {
   // Phaser keyboard must not steal keys while UI windows are open
   useEffect(() => { gameApi.lockStation(!!(panel || puzzle || reward || talk)); }, [panel, puzzle, reward, talk, ready]);
   useEffect(() => { if (screen === 'menu') gameApi.menu(); }, []); // eslint-disable-line
-  // first time on a platform: show the How to Play guide once
-  useEffect(() => { if (screen === 'station' && ready && !panel && !talk && !reward && !hasSeenHowToPlay()) setPanel('help'); }, [screen, ready, panel, talk, reward]);
 
   const startNew = () => {
     audio.unlock();
@@ -134,7 +132,7 @@ export default function App() {
           {screen === 'menu' && (
             <div className="menu fade-in">
               <div className="logo">WINDOW SEAT</div>
-              <div className="tagline">A Pakistani railway adventure · {DEMO ? `${TOTAL}-city demo` : '50 cities'}, one journey</div>
+              <div className="tagline">A Pakistani railway adventure · {TOTAL} cities, one journey</div>
               <div className="menu-buttons">
                 <Btn variant="primary" onClick={() => (hasSave ? setConfirmNew(true) : startNew())}>Start Journey</Btn>
                 <Btn onClick={continueGame} disabled={!hasSave}>Continue Journey{hasSave ? ` · ${CITY[save.currentCity].name}` : ''}</Btn>

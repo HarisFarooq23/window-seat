@@ -262,9 +262,9 @@ export function RailwayMap({ onClose, onTravel }: { onClose: () => void; onTrave
         {sel && !isActive(sel.id) ? (
           <div className="panel" style={{ padding: 10 }}>
             <div className="title" style={{ fontSize: 26 }}>{sel.name} <span className="urdu" style={{ fontSize: 18 }}>{sel.urdu}</span></div>
-            <div className="muted">{sel.region} · coming in the full game</div>
+            <div className="muted">{sel.region} · express stop</div>
             <div style={{ margin: '6px 0' }}><i>{sel.caption}</i></div>
-            <div style={{ fontSize: 16 }}>{sel.character.name}, {sel.character.role}, will be waiting here with a {sel.puzzle.type === 'rail' ? 'railway' : sel.puzzle.type} puzzle. Express trains in this demo pass through without stopping.</div>
+            <div style={{ fontSize: 16 }}>Express trains pass through {sel.name} without stopping. Wave from the window!</div>
           </div>
         ) : sel ? (
           <div className="panel" style={{ padding: 10 }}>
@@ -301,9 +301,9 @@ export function RailwayMap({ onClose, onTravel }: { onClose: () => void; onTrave
           <svg width="22" height="12"><circle cx="11" cy="6" r="5" fill="#2f6b4f" stroke="#2b1f33" /></svg><span>Visited</span>
           <svg width="22" height="12"><circle cx="11" cy="6" r="5" fill="#fffaf0" stroke="#2b1f33" /></svg><span>Open from here</span>
           <svg width="22" height="12"><circle cx="11" cy="6" r="5" fill="#b9ad96" stroke="#2b1f33" /></svg><span>Locked / undiscovered</span>
-          {DEMO && <><svg width="22" height="12"><circle cx="11" cy="6" r="4" fill="#d6c9ab" stroke="#8a7a62" /></svg><span>Coming in the full game</span></>}
+          {DEMO && <><svg width="22" height="12"><circle cx="11" cy="6" r="4" fill="#d6c9ab" stroke="#8a7a62" /></svg><span>Express stop (no halt)</span></>}
         </div>
-        <div className="muted" style={{ fontSize: 15 }}>Postcards: {postcardCount(store.get().save)}/{TOTAL}.{DEMO ? ' Grey dots are stations coming in the full game.' : ''} Some imagined lines open once you have collected enough postcards.</div>
+        <div className="muted" style={{ fontSize: 15 }}>Postcards: {postcardCount(store.get().save)}/{TOTAL}.{DEMO ? ' Grey dots are stations the express passes through.' : ''} Some imagined lines open once you have collected enough postcards.</div>
       </div>
     </Modal>
   );
