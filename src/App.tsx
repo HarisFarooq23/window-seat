@@ -19,10 +19,26 @@ type Screen = 'menu' | 'station' | 'travel' | 'cabin';
 type Panel = null | 'map' | 'journal' | 'postcards' | 'inventory' | 'settings' | 'bazaar' | 'help';
 const TOD_LABEL = { sunrise: 'Sunrise', morning: 'Morning', afternoon: 'Afternoon', sunset: 'Sunset', night: 'Night' };
 
+/**
+ * Layout for the current viewport.
+ * - Landscape: the HUD is authored at a base size and scaled with the 16:9 stage. Small screens
+ *   (phones held sideways) use a smaller base so text and buttons stay readable after scaling.
+ * - Portrait phones: the stage is a thin strip, so the HUD is not scaled; it uses the free space
+ *   above and below the stage at native size (see `.app.portrait` in styles.css).
+ */
+type Layout = { portrait: boolean; baseW: number; scale: number };
+function computeLayout(stage: DOMRect): Layout {
+  const portrait = window.innerHeight > window.innerWidth * 1.05 && window.innerWidth < 900;
+  if (portrait) return { portrait, baseW: 960, scale: 1 };
+  const baseW = stage.width < 760 ? 720 : 960;
+  return { portrait, baseW, scale: Math.min(stage.width / baseW, stage.height / (baseW * 9 / 16)) };
+}
+const isTouch = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
+
 export default function App() {
   const hostRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const [uiScale, setUiScale] = useState(1);
+  const [layout, setLayout] = useState<Layout>({ portrait: false, baseW: 960, scale: 1 });
   const [screen, setScreen] = useState<Screen>('menu');
   const [panel, setPanel] = useState<Panel>(null);
   const [talk, setTalk] = useState<null | 'hello' | 'solved' | 'about'>(null);
@@ -44,8 +60,13 @@ export default function App() {
 
   useEffect(() => {
     createGame(hostRef.current!);
-    const ro = new ResizeObserver(() => { const r = stageRef.current!.getBoundingClientRect(); setUiScale(Math.min(r.width / 960, r.height / 540)); });
+    const relayout = () => {
+      const next = computeLayout(stageRef.current!.getBoundingClientRect());
+      setLayout((l) => (l.portrait === next.portrait && l.baseW === next.baseW && Math.abs(l.scale - next.scale) < 0.001 ? l : next));
+    };
+    const ro = new ResizeObserver(relayout);
     ro.observe(stageRef.current!);
+    window.addEventListener('resize', relayout);
     const unlock = () => audio.unlock();
     window.addEventListener('pointerdown', unlock);
     window.addEventListener('keydown', unlock);
@@ -61,7 +82,7 @@ export default function App() {
         gameApi.station(cityId, true);
       }),
     ];
-    return () => { ro.disconnect(); offs.forEach((o) => o()); window.removeEventListener('pointerdown', unlock); window.removeEventListener('keydown', unlock); };
+    return () => { ro.disconnect(); window.removeEventListener('resize', relayout); offs.forEach((o) => o()); window.removeEventListener('pointerdown', unlock); window.removeEventListener('keydown', unlock); };
   }, []);
 
   useEffect(() => { if (!caption) return; const t = setTimeout(() => setCaption(null), 4200); return () => clearTimeout(t); }, [caption]);
@@ -101,11 +122,15 @@ export default function App() {
   const toMenu = () => { setPanel(null); setScreen('menu'); gameApi.menu(); };
 
   return (
-    <div className="app">
+    <div className={`app${layout.portrait ? ' is-portrait' : ''}${isTouch ? ' touch' : ''}`}>
       <div className="stage" ref={stageRef}>
         <div className="game-host" ref={hostRef} />
-        {/* HUD: laid out at 960x540 and scaled with the game, so it never covers more of the scene than intended */}
-        <div className="hud-layer" style={{ transform: `scale(${uiScale})` }}>
+        {/* HUD: laid out at a base size (960 or 720 wide, 16:9) and scaled with the game, so it never covers more of the
+            scene than intended. In portrait it is unscaled and fills the screen around the stage instead. */}
+        <div
+          className={`hud-layer${!layout.portrait && layout.baseW < 960 ? ' compact' : ''}`}
+          style={layout.portrait ? undefined : { width: layout.baseW, height: layout.baseW * 9 / 16, transform: `scale(${layout.scale})` }}
+        >
           {screen === 'menu' && (
             <div className="menu fade-in">
               <div className="logo">WINDOW SEAT</div>
@@ -117,7 +142,7 @@ export default function App() {
                 <Btn onClick={() => setPanel('journal')} disabled={!hasSave}>Travel Journal</Btn>
                 <Btn onClick={() => setPanel('settings')}>Settings</Btn>
               </div>
-              <div className="menu-foot">Click anywhere to enable sound · Some routes are imagined for the game and are marked as such</div>
+              <div className="menu-foot">{isTouch ? 'Tap' : 'Click'} anywhere to enable sound · Some routes are imagined for the game and are marked as such</div>
             </div>
           )}
 
@@ -147,10 +172,12 @@ export default function App() {
                     <HudBtn icon="gear" label="Menu" onClick={() => setPanel('settings')} />
                   </div>
                   <div className="panel dark hint">
-                    {cleared(city.id, save) ? 'Your pass is stamped. Open the map to choose your next train.' : `${city.character.name} is waiting on the platform. Walk over (← →) or click them.`}
+                    {cleared(city.id, save)
+                      ? `Your pass is stamped. ${isTouch ? 'Tap Depart' : 'Open the map'} to choose your next train.`
+                      : `${city.character.name} is waiting on the platform. ${isTouch ? 'Tap the platform to walk, or tap them.' : 'Walk over (← →) or click them.'}`}
                   </div>
                   {near
-                    ? <button className="btn talk-prompt" onClick={() => gameApi.talk()}>Talk to {city.character.name.split(' ')[0]} <span className="muted">(E)</span></button>
+                    ? <button className="btn talk-prompt" onClick={() => gameApi.talk()}>Talk to {city.character.name.split(' ')[0]} {!isTouch && <span className="muted">(E)</span>}</button>
                     : <button className="btn ghost talk-prompt far" onClick={() => gameApi.talk()}>Talk to {city.character.name.split(' ')[0]}</button>}
                 </>
               )}
@@ -177,9 +204,10 @@ export default function App() {
 
           {screen === 'cabin' && <CabinUI onBack={toStation} />}
         </div>
+      </div>
 
-        {/* Windows & modals: full-size, centred, scrollable */}
-        <div className="overlay">
+      {/* Windows & modals: cover the whole viewport (not just the 16:9 stage), centred and scrollable */}
+      <div className="overlay">
           {screen === 'station' && puzzle && (
             <Modal onClose={() => { setPuzzle(false); setTalk(null); gameApi.lockStation(false); }}>
               <h2>{city.character.name}'s challenge</h2>
@@ -205,10 +233,9 @@ export default function App() {
             <Modal onClose={() => setConfirmNew(false)}>
               <h2>Start a new journey?</h2>
               <p>Your current journey ({Object.keys(save.visited).length} cities, {postcardCount(save)} postcards) will be replaced.</p>
-              <div className="row"><Btn variant="primary" onClick={startNew}>Start fresh</Btn><Btn onClick={() => { setConfirmNew(false); continueGame(); }}>Continue instead</Btn></div>
+              <div className="row" style={{ flexWrap: 'wrap' }}><Btn variant="primary" onClick={startNew}>Start fresh</Btn><Btn onClick={() => { setConfirmNew(false); continueGame(); }}>Continue instead</Btn></div>
             </Modal>
           )}
-        </div>
       </div>
     </div>
   );

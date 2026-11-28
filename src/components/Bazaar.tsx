@@ -10,6 +10,7 @@ import { itemIcon } from '../art/items';
 import { audio } from '../audio/audio';
 
 type Tab = 'mint' | 'mine' | 'market' | 'listings';
+const isMobile = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
 const RARITY_COL: Record<string, string> = { common: '#6a7a5a', uncommon: '#2f6c8a', rare: '#8a3a6a', legendary: '#b8861a' };
 
 function TokenArt({ id, size = 64 }: { id: number; size?: number }) {
@@ -122,7 +123,13 @@ export function Bazaar({ onClose, initialTab = 'market', preselect = [] }: { onC
             <Btn variant="small" onClick={disconnectWallet}>Disconnect</Btn>
           </span>
         ) : (
-          <span className="row"><Btn variant="primary" onClick={connectWallet} disabled={wallet.connecting}>{wallet.connecting ? 'Connecting…' : 'Connect wallet'}</Btn>{!hasWallet() && <span className="muted">Needs Core or MetaMask</span>}</span>
+          <span className="row" style={{ flexWrap: 'wrap' }}>
+            <Btn variant="primary" onClick={connectWallet} disabled={wallet.connecting}>{wallet.connecting ? 'Connecting…' : 'Connect wallet'}</Btn>
+            {!hasWallet() && (isMobile
+              // Phone browsers have no wallet extension: open the game inside the MetaMask app's browser instead.
+              ? <a className="btn small" style={{ textDecoration: 'none' }} href={`https://metamask.app.link/dapp/${location.host}${location.pathname}`}>Open in MetaMask app</a>
+              : <span className="muted">Needs Core or MetaMask</span>)}
+          </span>
         )}
         <span className="muted" style={{ fontSize: 15 }}>
           Collection <a href={explorerAddress(ADDRESSES.collection)} target="_blank" rel="noreferrer">{short(ADDRESSES.collection)}</a>

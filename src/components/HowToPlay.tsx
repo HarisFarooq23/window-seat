@@ -14,12 +14,13 @@ function playerPic() {
   return p.canvas;
 }
 
+const TOUCH = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
 const STEPS: { icon: string; title: string; text: string }[] = [
   { icon: 'train', title: 'Arrive at a station', text: 'Your journey starts in Karachi. Each station has someone waiting on the platform.' },
-  { icon: 'star', title: 'Walk and talk', text: 'Walk with ← → (or A / D), or click the platform. Press E, or click the person, to talk.' },
+  { icon: 'star', title: 'Walk and talk', text: TOUCH ? 'Tap the platform to walk there. Tap the person, or the Talk button, to talk.' : 'Walk with ← → (or A / D), or click the platform. Press E, or click the person, to talk.' },
   { icon: 'journal', title: 'Solve their challenge', text: 'A word puzzle, a landmark, city clues or a railway puzzle. Hints are there if you get stuck.' },
   { icon: 'postcard', title: 'Collect memories', text: 'Win a postcard and souvenirs. Everything is written into your travel journal.' },
-  { icon: 'cabin', title: 'Decorate your cabin', text: 'Open Cabin, click an item to place it, then drag it anywhere you like.' },
+  { icon: 'cabin', title: 'Decorate your cabin', text: `Open Cabin, ${TOUCH ? 'tap' : 'click'} an item to place it, then drag it anywhere you like.` },
   { icon: 'map', title: 'Choose your next train', text: 'Press Depart, pick a gold station on the map, and enjoy the ride.' },
 ];
 
@@ -55,7 +56,7 @@ export function HowToPlay({ onClose }: { onClose: () => void }) {
         </div>
         <div className="muted" style={{ fontSize: 16, marginTop: 8, lineHeight: 1.2 }}>
           Stuck on a puzzle? Choose <i>Wave goodbye</i>. The next line still opens, and you can come back for the postcard later.
-          Your progress saves automatically. Click once anywhere to turn on sound.
+          Your progress saves automatically. {TOUCH ? 'Tap' : 'Click'} once anywhere to turn on sound.
           {chainEnabled && <> Visit the <b>Bazaar</b> to keep your collectibles as NFTs on Avalanche and trade them.</>}
         </div>
         <div className="row" style={{ justifyContent: 'center', marginTop: 12 }}>

@@ -32,16 +32,21 @@ body {
   overflow: hidden;
   -webkit-font-smoothing: none;
   user-select: none;
+  touch-action: manipulation; /* no double-tap zoom on phones */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
 }
 button { font-family: inherit; font-size: inherit; color: inherit; }
 img.px, canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
 
 .app { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at center, #2a2040 0%, #120d20 100%); }
 .stage { position: relative; width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16)); overflow: hidden; }
+/* dvh = the visible height on mobile browsers (excludes the collapsing address bar) */
+@supports (height: 100dvh) { .stage { width: min(100vw, calc(100dvh * 16 / 9)); height: min(100dvh, calc(100vw * 9 / 16)); } }
 .game-host { position: absolute; inset: 0; }
 .game-host canvas { width: 100% !important; height: 100% !important; }
-.overlay { position: absolute; inset: 0; pointer-events: none; }
-/* HUD is authored at 960x540 and scaled to the stage, like the game canvas */
+.overlay { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+/* HUD is authored at 960x540 (720x405 on small screens, set inline) and scaled to the stage, like the game canvas */
 .hud-layer { position: absolute; left: 0; top: 0; width: 960px; height: 540px; transform-origin: 0 0; pointer-events: none; font-size: 20px; }
 .hud-layer .btn, .hud-layer button, .hud-layer .panel, .hud-layer .inv-item, .hud-layer .tab, .hud-layer input { pointer-events: auto; }
 .hud-layer .hint, .hud-layer .caption, .hud-layer .cityplate, .hud-layer .menu-foot { pointer-events: none; }
@@ -72,11 +77,12 @@ img.px, canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
   line-height: 1;
   font-size: 22px;
 }
-.btn:hover { background: #fff6e2; transform: translateY(-1px); }
+/* hover effects only where there is a real hover (otherwise they "stick" after a tap on phones) */
+@media (hover: hover) { .btn:hover { background: #fff6e2; transform: translateY(-1px); } }
 .btn:active { transform: translateY(2px); box-shadow: none; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 .btn.primary { background: var(--rail-green); color: #fff4dc; box-shadow: inset 0 calc(var(--px) * -1) 0 #204c38, 0 var(--px) 0 var(--ink); }
-.btn.primary:hover { background: var(--rail-green-2); }
+@media (hover: hover) { .btn.primary:hover { background: var(--rail-green-2); } }
 .btn.gold { background: var(--gold); }
 .btn.ghost { background: transparent; color: inherit; border-color: currentColor; box-shadow: none; }
 .btn.small { font-size: 18px; padding: 2px 8px 4px; }
@@ -114,10 +120,10 @@ img.px, canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
 .hud-bottom { position: absolute; bottom: 12px; right: 12px; display: flex; gap: 6px; }
 .iconbtn { width: 54px; height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px; font-size: 14px; }
 .iconbtn img { width: 27px; height: 27px; }
-.hint { position: absolute; bottom: 14px; left: 14px; padding: 4px 10px; font-size: 18px; }
+.hint { position: absolute; bottom: 14px; left: 14px; padding: 4px 10px; font-size: 18px; max-width: calc(100% - 470px); }
 .talk-prompt { position: absolute; left: 50%; bottom: 62px; transform: translateX(-50%); animation: bob 1.2s ease-in-out infinite; font-size: 20px; }
 .talk-prompt.far { animation: none; color: #fff4dc; background: rgba(27, 20, 48, 0.55); border-color: rgba(255, 244, 220, 0.6); font-size: 17px; }
-.talk-prompt:hover { transform: translateX(-50%) translateY(-1px); }
+@media (hover: hover) { .talk-prompt:hover { transform: translateX(-50%) translateY(-1px); } }
 
 /* ---------- dialogue ---------- */
 .dialogue { position: absolute; left: 4%; right: 4%; bottom: 14px; display: flex; gap: 14px; padding: 12px 16px; align-items: stretch; }
@@ -200,7 +206,8 @@ img.px, canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
 .page.left { border-right: 2px dashed rgba(90, 60, 40, 0.35); box-shadow: inset -12px 0 18px -12px rgba(60, 30, 20, 0.35); }
 .page.right { box-shadow: inset 12px 0 18px -12px rgba(60, 30, 20, 0.35); }
 .entry-link { display: flex; justify-content: space-between; padding: 2px 4px; cursor: pointer; border-bottom: 1px dotted rgba(90, 70, 60, 0.4); }
-.entry-link:hover, .entry-link.on { background: rgba(232, 194, 90, 0.35); }
+.entry-link.on { background: rgba(232, 194, 90, 0.35); }
+@media (hover: hover) { .entry-link:hover { background: rgba(232, 194, 90, 0.35); } }
 .handwrite { font-family: 'VT323', monospace; font-size: 21px; line-height: 28px; }
 .ticket { display: inline-flex; gap: 8px; padding: 4px 10px; background: #e8d9b0; border: 2px dashed #8a6a3a; font-size: 16px; margin: 3px; transform: rotate(-1deg); }
 .city-stamp { display: inline-flex; width: 66px; height: 66px; border-radius: 50%; border: 3px double #b8453a; color: #b8453a; align-items: center; justify-content: center; text-align: center; font-size: 12px; line-height: 1; transform: rotate(-12deg); margin: 4px; padding: 4px; font-family: var(--font-title); }
@@ -219,7 +226,7 @@ img.px, canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
 
 /* ---------- map ---------- */
 .map-wrap { width: min(1100px, 97%); height: 92%; display: grid; grid-template-columns: minmax(0, 1fr) 290px; grid-template-rows: minmax(0, 1fr); gap: 10px; padding: 10px; }
-.map-canvas { width: 100%; height: 100%; min-width: 0; min-height: 0; background: #e9dcbc; border: var(--px) solid var(--ink); cursor: grab; display: block; image-rendering: auto; }
+.map-canvas { width: 100%; height: 100%; min-width: 0; min-height: 0; background: #e9dcbc; border: var(--px) solid var(--ink); cursor: grab; display: block; image-rendering: auto; touch-action: none; /* drag & pinch are handled in RailwayMap */ }
 .map-side { display: flex; flex-direction: column; gap: 8px; overflow: auto; font-size: 18px; }
 .legend { display: grid; grid-template-columns: 22px 1fr; gap: 2px 6px; font-size: 16px; align-items: center; }
 
@@ -259,7 +266,71 @@ img.px, canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
   .options { grid-template-columns: 1fr; }
   .postcard { width: 220px; height: 150px; }
   .postcard .art { height: 98px; }
+  /* windows use almost the whole phone screen */
+  .modal-back { padding: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .modal { max-width: 100%; max-height: 100%; padding: 12px 12px 14px; }
+  .modal h2 { font-size: 24px; padding-right: 36px; }
+  .map-wrap { width: 100%; height: 100%; grid-template-rows: minmax(220px, 1fr) auto; padding: 8px; }
+  .map-side { max-height: 42vh; }
+  .journal { width: 100%; height: 100%; padding: 6px; }
+  .page { padding: 12px 12px; }
+  .lm-frame img { height: 130px !important; }
+  .track-cell { width: 48px; height: 48px; }
+  .reward-item { width: 80px; }
 }
+@media (max-width: 380px) {
+  .track-cell { width: 42px; height: 42px; }
+  .tile { width: 30px; height: 30px; font-size: 18px; }
+  .wordle-row { grid-template-columns: repeat(5, 30px); }
+  .key { min-width: 22px; padding: 0 4px; }
+  .keyboard .krow { gap: 3px; }
+}
+
+/* ---------- portrait phones ----------
+   The 16:9 stage becomes a strip near the top. The HUD is not scaled (App.tsx) and is laid out
+   in the free space: city plate & stats above the stage, the talk button, hint and action buttons below. */
+.app.is-portrait {
+  --ptop: 76px;                          /* room above the stage */
+  --sh: calc(100vw * 9 / 16);            /* stage height */
+  --pdock: calc(var(--ptop) + var(--sh)); /* first free pixel below the stage */
+  align-items: flex-start; justify-content: flex-start;
+}
+.app.is-portrait .stage { position: absolute; left: 0; top: var(--ptop); width: 100vw; height: var(--sh); }
+.app.is-portrait .hud-layer { position: fixed; inset: 0; width: auto; height: auto; transform: none; font-size: 18px; }
+
+.app.is-portrait .hud-top { top: 8px; left: 8px; right: 8px; gap: 6px; }
+.app.is-portrait .cityplate { min-width: 0; flex: 1; padding: 4px 10px 6px; overflow: hidden; }
+.app.is-portrait .cityplate .name { font-size: 22px; }
+.app.is-portrait .cityplate .urdu { font-size: 17px !important; }
+.app.is-portrait .cityplate .sub { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app.is-portrait .stats { gap: 8px; padding: 4px 8px; font-size: 16px; align-self: stretch; }
+.app.is-portrait .stats .muted { display: none; }
+
+.app.is-portrait .talk-prompt { top: calc(var(--pdock) + 14px); bottom: auto; font-size: 22px; padding: 8px 16px 10px; }
+.app.is-portrait .hint { top: calc(var(--pdock) + 72px); bottom: auto; left: 12px; right: 12px; max-width: none; font-size: 18px; }
+.app.is-portrait .hud-bottom { left: 8px; right: 8px; bottom: calc(10px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.app.is-portrait .iconbtn { width: auto; height: 62px; font-size: 16px; }
+
+.app.is-portrait .dialogue { left: 8px; right: 8px; top: calc(var(--pdock) + 10px); bottom: auto; gap: 10px; padding: 10px 12px; max-height: calc(100% - var(--pdock) - 20px); overflow-y: auto; }
+.app.is-portrait .dialogue .portrait { width: 64px; height: 70px; }
+.app.is-portrait .dialogue .portrait img { width: 64px; height: 70px; }
+.app.is-portrait .dialogue .text { font-size: 21px; }
+
+.app.is-portrait .menu { justify-content: flex-start; padding: 14px 16px 0; }
+.app.is-portrait .logo { font-size: min(52px, 12.5vw); letter-spacing: 2px; }
+.app.is-portrait .tagline { margin-top: calc(var(--ptop) - 52px + var(--sh) + 6px); font-size: 18px; text-align: center; }
+.app.is-portrait .menu-buttons { width: min(360px, 100%); margin-top: 16px; }
+.app.is-portrait .menu-buttons .btn { font-size: 22px; }
+.app.is-portrait .menu-foot { left: 16px; right: 16px; bottom: calc(10px + env(safe-area-inset-bottom)); text-align: center; font-size: 14px; }
+
+.app.is-portrait .travel-bar { top: 8px; left: 8px; right: 8px; flex-wrap: wrap; gap: 6px 10px; font-size: 16px; padding: 6px 10px; }
+.app.is-portrait .travel-bar .progress { flex-basis: 100%; order: 5; }
+.app.is-portrait .caption { top: calc(var(--pdock) + 16px); max-width: 92%; width: max-content; }
+
+.app.is-portrait .cabin-bar { left: 8px; right: 8px; top: calc(var(--pdock) + 10px); bottom: calc(8px + env(safe-area-inset-bottom)); max-height: none; }
+.app.is-portrait .cabin-bar > .row { flex-wrap: wrap; }
+.app.is-portrait .cabin-strip { flex-wrap: wrap; overflow-y: auto; overflow-x: hidden; }
+.app.is-portrait .toast { top: calc(var(--pdock) - 50px); }
 
 /* ---------- how to play ---------- */
 .howto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
@@ -269,3 +340,16 @@ img.px, canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
 .howto-chip { display: inline-block; width: 22px; height: 22px; line-height: 20px; text-align: center; color: #fff; font-family: var(--font-title); border: 2px solid var(--ink); }
 .howto-chip.hit { background: var(--hit); } .howto-chip.near { background: var(--near); } .howto-chip.miss { background: var(--miss); }
 @media (max-width: 720px) { .howto-grid { grid-template-columns: 1fr; } }
+@media (max-width: 720px) and (orientation: portrait) {
+  .key { height: 44px; font-size: 16px; }
+  .keyboard { gap: 6px; }
+}
+
+/* ---------- small landscape screens (HUD base 720x405, see App.tsx) ---------- */
+.hud-layer.compact .menu { padding-top: 14px; }
+.hud-layer.compact .logo { font-size: 66px; }
+.hud-layer.compact .tagline { font-size: 21px; margin-top: 4px; }
+.hud-layer.compact .menu-buttons { margin-top: 12px; gap: 6px; width: 320px; }
+.hud-layer.compact .menu-buttons .btn { font-size: 22px; padding: 6px 12px 8px; }
+.hud-layer.compact .menu-foot { font-size: 14px; bottom: 6px; }
+.hud-layer.compact .hint { max-width: calc(100% - 450px); font-size: 17px; }

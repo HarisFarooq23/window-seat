@@ -90,7 +90,7 @@ export function CabinUI({ onBack }: { onBack: () => void }) {
           </div>
           {selItem ? (
             <div className="row"><span>{ITEM[selItem.id].name}</span><Btn variant="small" onClick={() => { actions.removeItem(selItem.uid); setSelected(null); audio.bad(); }}>Remove</Btn></div>
-          ) : <span className="muted" style={{ fontSize: 16 }}>Click to place, drag to move.</span>}
+          ) : <span className="muted" style={{ fontSize: 16 }}>{window.matchMedia?.('(pointer: coarse)').matches ? 'Tap' : 'Click'} to place, drag to move.</span>}
           <Btn variant="small" onClick={() => setOpen(false)}>Hide ▾</Btn>
         </div>
         <div className="cabin-strip">

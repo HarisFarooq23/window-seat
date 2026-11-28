@@ -46,7 +46,29 @@ export function RailwayMap({ onClose, onTravel }: { onClose: () => void; onTrave
   const viewRef = useRef<View>({ s: 1, ox: 0, oy: 0 });
   const drawRef = useRef<((now: number) => void) | null>(null);
   const drag = useRef<{ x: number; y: number; ox: number; oy: number; moved: boolean } | null>(null);
+  // touch: active pointers, and the two-finger pinch in progress (if any)
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const pinch = useRef<{ d: number; mx: number; my: number; view: View } | null>(null);
   const cur = save.currentCity;
+  const isTouch = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
+
+  /** Start (or restart) a pinch from the two current pointers; positions are relative to the canvas. */
+  const startPinch = () => {
+    const [a, b] = [...pointers.current.values()];
+    const r = canvasRef.current!.getBoundingClientRect();
+    pinch.current = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, mx: (a.x + b.x) / 2 - r.left, my: (a.y + b.y) / 2 - r.top, view: { ...viewRef.current } };
+    drag.current = null;
+  };
+  const movePinch = () => {
+    const p = pinch.current; if (!p) return;
+    const [a, b] = [...pointers.current.values()];
+    const r = canvasRef.current!.getBoundingClientRect();
+    const mx = (a.x + b.x) / 2 - r.left, my = (a.y + b.y) / 2 - r.top;
+    const s = Math.max(0.4, Math.min(8, p.view.s * (Math.hypot(a.x - b.x, a.y - b.y) / p.d)));
+    // keep the world point that was under the fingers' midpoint under it, and follow the midpoint (two-finger pan)
+    const wx = (p.mx - p.view.ox) / p.view.s, wy = (p.my - p.view.oy) / p.view.s;
+    viewRef.current = { s, ox: mx - wx * s, oy: my - wy * s };
+  };
 
   const reachable = useMemo(() => {
     const set = new Set<string>();
@@ -198,8 +220,16 @@ export function RailwayMap({ onClose, onTravel }: { onClose: () => void; onTrave
       <canvas
         ref={canvasRef}
         className="map-canvas"
-        onPointerDown={(e) => { const v = viewRef.current; drag.current = { x: e.clientX, y: e.clientY, ox: v.ox, oy: v.oy, moved: false }; (e.target as HTMLElement).setPointerCapture(e.pointerId); }}
+        onPointerDown={(e) => {
+          pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          (e.target as HTMLElement).setPointerCapture(e.pointerId);
+          if (pointers.current.size === 2) { startPinch(); return; }
+          if (pointers.current.size > 2) return;
+          const v = viewRef.current; drag.current = { x: e.clientX, y: e.clientY, ox: v.ox, oy: v.oy, moved: false };
+        }}
         onPointerMove={(e) => {
+          if (pointers.current.has(e.pointerId)) pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (pinch.current && pointers.current.size >= 2) { movePinch(); return; }
           if (drag.current) {
             const dx = e.clientX - drag.current.x, dy = e.clientY - drag.current.y;
             if (Math.abs(dx) + Math.abs(dy) > 4) drag.current.moved = true;
@@ -207,9 +237,17 @@ export function RailwayMap({ onClose, onTravel }: { onClose: () => void; onTrave
           } else { const [wx, wy] = toWorld(e); setHover(hit(wx, wy)); }
         }}
         onPointerUp={(e) => {
+          pointers.current.delete(e.pointerId);
+          if (pinch.current) {
+            // pinch ended: no tap-select; one finger may stay down and keep panning from here
+            if (pointers.current.size < 2) pinch.current = null;
+            if (pointers.current.size === 1) { const [p] = [...pointers.current.values()]; const v = viewRef.current; drag.current = { x: p.x, y: p.y, ox: v.ox, oy: v.oy, moved: true }; }
+            return;
+          }
           const d = drag.current; drag.current = null;
           if (d && !d.moved) { const [wx, wy] = toWorld(e); const h = hit(wx, wy); if (h) { audio.click(); setSelected(h); } }
         }}
+        onPointerCancel={(e) => { pointers.current.delete(e.pointerId); if (pointers.current.size < 2) pinch.current = null; drag.current = null; }}
         onWheel={(e) => {
           const [wx, wy, sx, sy] = toWorld(e);
           const v = viewRef.current;
@@ -219,7 +257,7 @@ export function RailwayMap({ onClose, onTravel }: { onClose: () => void; onTrave
       />
       <div className="map-side">
         <h2 style={{ margin: 0 }}>Railway Map</h2>
-        <div className="muted">You are at <b style={{ color: 'var(--ink)' }}>{CITY[cur].name}</b>. Drag to pan, scroll to zoom, click a station.</div>
+        <div className="muted">You are at <b style={{ color: 'var(--ink)' }}>{CITY[cur].name}</b>. {isTouch ? 'Drag to pan, pinch to zoom, tap a station.' : 'Drag to pan, scroll to zoom, click a station.'}</div>
         {!cleared(cur, save) && <div className="panel dark" style={{ padding: '6px 10px', fontSize: 17 }}>Meet {CITY[cur].character.name} on the platform to get your ticket stamped and open the lines out of {CITY[cur].name}.</div>}
         {sel && !isActive(sel.id) ? (
           <div className="panel" style={{ padding: 10 }}>
