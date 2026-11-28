@@ -53,16 +53,27 @@ export function Bazaar({ onClose, initialTab = 'market', preselect = [] }: { onC
 
   const refresh = useCallback(async () => {
     if (!chainEnabled) return;
+    // The public RPC occasionally drops a request ("Failed to fetch"); retry a few times before showing an error.
+    const retry = async <T,>(fn: () => Promise<T>): Promise<T> => {
+      for (let i = 0; ; i++) {
+        try { return await fn(); } catch (e) {
+          if (i >= 3) throw e;
+          await new Promise((r) => setTimeout(r, 600 * (i + 1)));
+        }
+      }
+    };
     try {
-      const ls = await fetchListings();
+      const ls = await retry(fetchListings);
       setListings(ls);
-      if (fee === null) setFee(await marketFeeBps());
+      if (fee === null) setFee(await retry(marketFeeBps));
       if (wallet.address && rightChain) {
-        const [o, c, b] = await Promise.all([ownedTokens(wallet.address), claimedIds(wallet.address, local.map((l) => l.id)), avaxBalance(wallet.address)]);
+        const addr = wallet.address;
+        const [o, c, b] = await Promise.all([retry(() => ownedTokens(addr)), retry(() => claimedIds(addr, local.map((l) => l.id))), retry(() => avaxBalance(addr))]);
         setOwned(o); setOnchain(c); setBalance(b);
       }
+      setMsg((m) => (m?.error && m.text.startsWith('Could not reach the chain') ? null : m));
     } catch (e) {
-      setMsg({ text: 'Could not reach the chain: ' + errorText(e), error: true });
+      setMsg({ text: 'Could not reach the chain: ' + errorText(e) + ' (press ↻ to retry)', error: true });
     }
   }, [wallet.address, rightChain, local, fee]);
   useEffect(() => { refresh(); }, [refresh]);
